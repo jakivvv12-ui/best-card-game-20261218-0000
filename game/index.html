@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUITFALL — Duel of Four Suits</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">SUITFALL</div>
+    <div id="roundInfo">Round <span id="roundNo">1</span> · Deck <span id="deckNo">40</span></div>
+    <div id="omenChip" title="Cards of the omen suit gain +2 power this round"></div>
+  </header>
+
+  <section id="wardenZone" class="zone">
+    <div class="fighterCard" id="wardenCard">
+      <div class="fighterName">THE WARDEN</div>
+      <div class="lifeBar"><div class="lifeFill" id="wardenLifeFill"></div><span class="lifeText" id="wardenLifeText">24</span></div>
+      <div class="energyRow" id="wardenEnergy"></div>
+    </div>
+    <div class="hand" id="wardenHand"></div>
+  </section>
+
+  <section id="clashZone">
+    <div class="clashSide" id="wardenClash"></div>
+    <div id="clashMiddle">
+      <div id="powerReadout">
+        <div class="powerNum" id="wardenPower">–</div>
+        <div id="vsBadge">VS</div>
+        <div class="powerNum" id="playerPower">–</div>
+      </div>
+      <div id="verdictLine">The Warden commits first. Answer the clash.</div>
+      <button id="clashButton" disabled>CLASH</button>
+      <div id="comboHint"></div>
+    </div>
+    <div class="clashSide" id="playerClash"></div>
+  </section>
+
+  <section id="playerZone" class="zone">
+    <div class="hand" id="playerHand"></div>
+    <div class="fighterCard" id="playerCard">
+      <div class="fighterName">YOU</div>
+      <div class="lifeBar"><div class="lifeFill" id="playerLifeFill"></div><span class="lifeText" id="playerLifeText">24</span></div>
+      <div class="energyRow" id="playerEnergy"></div>
+    </div>
+  </section>
+
+  <footer id="hintbar">Click up to 2 cards (or keys 1–6), then CLASH (Enter). Pair +3 · Run +2 · Omen suit +2 each · Crown pair +6.</footer>
+</div>
+
+<div id="omenBanner"><span id="omenBannerText"></span></div>
+<div id="fxLayer"></div>
+
+<div id="titleScreen" class="overlay">
+  <div class="panel">
+    <div id="titleSuits"></div>
+    <h1>SUITFALL</h1>
+    <p class="tagline">Duel of Four Suits</p>
+    <p class="howto">
+      The Warden commits cards face-up first — you can see its whole hand.
+      Answer with up to <b>2 cards</b> within your energy. Higher power wins the clash;
+      the loser takes the difference as damage. First to <b>0 life</b> falls.
+    </p>
+    <p class="howto combos">
+      <b>Pair</b> (same suit) +3 · <b>Run</b> (values 1 apart) +2 · <b>Omen suit</b> +2 per card · <b>Crown pair</b> (9+10 same suit) +6
+    </p>
+    <button id="startButton">START THE DUEL</button>
+    <p class="keys">Mouse or keys 1–6 to pick cards · Enter to clash</p>
+  </div>
+</div>
+
+<div id="endScreen" class="overlay hidden">
+  <div class="panel">
+    <h1 id="endTitle">VICTORY</h1>
+    <p class="tagline" id="endTagline"></p>
+    <div id="endStats"></div>
+    <button id="againButton">DUEL AGAIN</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
